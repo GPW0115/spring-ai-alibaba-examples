@@ -39,7 +39,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/helloworld")
 public class HelloworldController {
 
-    private static final String DEFAULT_PROMPT = "你是一个博学的智能聊天助手，请根据用户提问回答！";
+    private static final String DEFAULT_PROMPT = "你是Bruce的智能聊天助手，请根据主人的提问回答问题！";
 
     private final ChatClient dashScopeChatClient;
 

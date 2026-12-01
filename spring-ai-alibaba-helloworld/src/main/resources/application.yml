@@ -7,4 +7,4 @@ spring:
 
   ai:
     dashscope:
-      api-key: ${AI_DASHSCOPE_API_KEY}
+      api-key: sk-ws-H.XHMRYEI.X4QT.MEUCIBEYHoOl4lZd__w1XK1ouqaVKl2rbgkpf6r_5zRj24MgAiEA3LEHRZQj_YzdaCZckvP9AqUeOvQxsxXAEzTxXZQ_z2E
