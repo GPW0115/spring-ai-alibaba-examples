@@ -35,16 +35,48 @@
 	<description>Spring AI Alibaba Chat Example</description>
 	<name>Spring AI Alibaba Chat Examples</name>
 
+<!--	<modules>-->
+<!--		<module>qwq-chat</module>-->
+<!--		<module>ollama-chat</module>-->
+<!--		<module>openai-chat</module>-->
+<!--		<module>zhipuai-chat</module>-->
+<!--		<module>deepseek-chat</module>-->
+<!--		<module>dashscope-chat</module>-->
+<!--		<module>azure-openai-chat</module>-->
+<!--		<module>vllm-chat</module>-->
+<!--		<module>minimax-chat</module>-->
+<!--	</modules>-->
 	<modules>
-		<module>qwq-chat</module>
-		<module>ollama-chat</module>
-		<module>openai-chat</module>
-		<module>zhipuai-chat</module>
-		<module>deepseek-chat</module>
+		<!--	推荐顺序的原则：先官方主线（DashScope）→ 再 OpenAI 兼容协议族（最通用、可迁移）→ 本地部署（无 Key 可跑）→ 企业托管 → 其他国产平台 → 推理模型进阶	-->
+		<!-- ===== 主线：Spring AI Alibaba 官方主推平台，优先学透（仅需 AI_DASHSCOPE_API_KEY） ===== -->
+		<!-- DashScope（通义千问）对话示例：ChatClient/ChatModel 基础调用、流式返回、Advisor 用法，本组模块的基准实现 -->
 		<module>dashscope-chat</module>
-		<module>azure-openai-chat</module>
+
+		<!-- ===== OpenAI 兼容协议族：写法高度一致，掌握一个即可举一反三 ===== -->
+		<!-- OpenAI 官方 API 对话示例：Spring AI 生态最标准的参照实现，理解 base-url/api-key 抽象 -->
+		<module>openai-chat</module>
+		<!-- DeepSeek 对话示例：走 OpenAI 兼容协议，国内常用、成本低，可与 openai-chat 对照阅读 -->
+		<module>deepseek-chat</module>
+
+		<!-- ===== 本地/自建部署：无需付费 API Key，离线可跑，适合调试与省钱 ===== -->
+		<!-- Ollama 本地模型对话示例：本地拉起模型 + 兼容接口调用，零成本上手 -->
+		<module>ollama-chat</module>
+		<!-- vLLM 推理服务对话示例：自建 OpenAI 兼容推理服务，偏生产部署形态 -->
 		<module>vllm-chat</module>
+
+		<!-- ===== 企业级云托管：配置项差异是重点（deployment、api-version 等） ===== -->
+		<!-- Azure OpenAI 对话示例：企业合规场景常见，注意与原生 openai-chat 的配置差异 -->
+		<module>azure-openai-chat</module>
+
+		<!-- ===== 其他国产平台：独立 SDK 适配，作为参考手册按需查阅 ===== -->
+		<!-- 智谱 GLM 对话示例：独立平台适配方式 -->
+		<module>zhipuai-chat</module>
+		<!-- MiniMax 对话示例：独立平台适配方式 -->
 		<module>minimax-chat</module>
+
+		<!-- ===== 进阶：推理模型（QwQ）的输出处理 ===== -->
+		<!-- QwQ 深度思考模型对话示例：重点在思考过程（reasoning content）与流式输出处理，建议放在基础对话跑通之后 -->
+		<module>qwq-chat</module>
 	</modules>
 
 	<build>

@@ -56,31 +56,92 @@
 		<maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
 	</properties>
 
+<!--	<modules>-->
+<!--		<module>spring-ai-alibaba-helloworld</module>-->
+<!--		<module>spring-ai-alibaba-mcp-example</module>-->
+<!--		<module>spring-ai-alibaba-rag-example</module>-->
+<!--		<module>spring-ai-alibaba-chat-example</module>-->
+<!--		<module>spring-ai-alibaba-audio-example</module>-->
+<!--		<module>spring-ai-alibaba-video-example</module>-->
+<!--		<module>spring-ai-alibaba-agent-example</module>-->
+<!--		<module>spring-ai-alibaba-image-example</module>-->
+<!--		<module>spring-ai-alibaba-prompt-example</module>-->
+<!--		<module>spring-ai-alibaba-usecase-example</module>-->
+<!--		<module>spring-ai-alibaba-structured-example</module>-->
+<!--		<module>spring-ai-alibaba-multi-model-example</module>-->
+<!--		<module>spring-ai-alibaba-chat-memory-example</module>-->
+<!--		<module>spring-ai-alibaba-tool-calling-example</module>-->
+<!--		<module>spring-ai-alibaba-sandbox-example</module>-->
+<!--		<module>spring-ai-alibaba-nacos-prompt-example</module>-->
+<!--		<module>spring-ai-alibaba-observability-example</module>-->
+<!--		<module>spring-ai-alibaba-more-platform-and-model-example</module>-->
+<!--		<module>spring-ai-alibaba-nl2sql-example</module>-->
+<!--		<module>spring-ai-alibaba-graph-example</module>-->
+<!--		<module>spring-ai-alibaba-bailian-example</module>-->
+<!--        <module>spring-ai-alibaba-evaluation-example</module>-->
+<!--        <module>spring-ai-alibaba-mem0-example</module>-->
+<!--    </modules>-->
 	<modules>
+		<!-- ==================== 阶段一：跑通最小闭环（仅需 AI_DASHSCOPE_API_KEY，无中间件依赖） ==================== -->
+		<!-- 仓库入口：基础对话、流式对话、Advisor 增强对话，先跑通 ChatClient/ChatModel 调用链路 -->
 		<module>spring-ai-alibaba-helloworld</module>
-		<module>spring-ai-alibaba-mcp-example</module>
-		<module>spring-ai-alibaba-rag-example</module>
+
+		<!-- ==================== 阶段二：模型接入与基础能力（地基，建议全部掌握） ==================== -->
+		<!-- 对话能力主线：dashscope/openai/deepseek/ollama/vllm/zhipu 等多平台子模块，换平台只换配置；先读 dashscope-chat -->
 		<module>spring-ai-alibaba-chat-example</module>
-		<module>spring-ai-alibaba-audio-example</module>
-		<module>spring-ai-alibaba-video-example</module>
-		<module>spring-ai-alibaba-agent-example</module>
-		<module>spring-ai-alibaba-image-example</module>
-		<module>spring-ai-alibaba-prompt-example</module>
-		<module>spring-ai-alibaba-usecase-example</module>
-		<module>spring-ai-alibaba-structured-example</module>
-		<module>spring-ai-alibaba-multi-model-example</module>
-		<module>spring-ai-alibaba-chat-memory-example</module>
-		<module>spring-ai-alibaba-tool-calling-example</module>
-		<module>spring-ai-alibaba-sandbox-example</module>
-		<module>spring-ai-alibaba-nacos-prompt-example</module>
-		<module>spring-ai-alibaba-observability-example</module>
+		<!-- 多平台多模型共存与路由：chat-example 的进阶版，理解模型抽象，可快读 -->
 		<module>spring-ai-alibaba-more-platform-and-model-example</module>
+		<!-- Prompt 模板与动态提示词生成（模板变量、SpEL）：提示词工程基础，必读 -->
+		<module>spring-ai-alibaba-prompt-example</module>
+		<!-- 提示词托管到 Nacos 配置中心，热更新与集中管理；依赖 prompt-example 的概念 -->
+		<module>spring-ai-alibaba-nacos-prompt-example</module>
+		<!-- 结构化输出：模型返回 JSON 映射为 Java POJO，对接后端接口的必备技能 -->
+		<module>spring-ai-alibaba-structured-example</module>
+		<!-- 会话记忆：多轮对话上下文保持、记忆存储与窗口截断 -->
+		<module>spring-ai-alibaba-chat-memory-example</module>
+		<!-- Mem0 长期记忆层：跨会话记住用户偏好与事实；需额外起 Mem0 Server 等依赖，可延后 -->
+		<module>spring-ai-alibaba-mem0-example</module>
+
+		<!-- ==================== 阶段三：多模态（彼此独立，可穿插或按需选学） ==================== -->
+		<!-- 图像生成：文生图、图生图等多模态图像能力 -->
+		<module>spring-ai-alibaba-image-example</module>
+		<!-- 音频能力：语音识别与语音合成 -->
+		<module>spring-ai-alibaba-audio-example</module>
+		<!-- 视频能力：视频生成与视频理解 -->
+		<module>spring-ai-alibaba-video-example</module>
+		<!-- 多模态综合：多种模型能力组合到一个应用，建议放在上面三个之后作为合练 -->
+		<module>spring-ai-alibaba-multi-model-example</module>
+
+		<!-- ==================== 阶段四：连接外部世界（分水岭，重点投入） ==================== -->
+		<!-- 工具调用 Function Calling：@Tool 方法、ToolCallback 多种注册方式；从“会聊天”到“能做 Agent”的关键一步 -->
+		<module>spring-ai-alibaba-tool-calling-example</module>
+		<!-- MCP 协议：服务端与客户端（文件系统、SQLite 等），工具的标准化接入；前置为 tool-calling -->
+		<module>spring-ai-alibaba-mcp-example</module>
+		<!-- RAG 检索增强：文档读取/切片/向量化/入库检索，含 pgvector、Milvus、ES、ETL 等子模块；需额外起向量库 -->
+		<module>spring-ai-alibaba-rag-example</module>
+		<!-- NL2SQL：自然语言转 SQL，RAG + 工具调用的综合应用，作为进入 Agent 前的小实战 -->
 		<module>spring-ai-alibaba-nl2sql-example</module>
+
+		<!-- ==================== 阶段五：Agent 与流程编排（框架精华，建议投入最多时间） ==================== -->
+		<!-- 单 Agent 构建与 ReAct 推理范式：自主决策、工具调用、任务执行；Graph 的前置概念 -->
+		<module>spring-ai-alibaba-agent-example</module>
+		<!-- Graph 工作流/多智能体编排：StateGraph、Node、Edge、OverAllState、CompiledGraph；全仓库最值得精读 -->
 		<module>spring-ai-alibaba-graph-example</module>
+		<!-- 智能体沙箱：为 Agent 提供隔离的代码执行与文件/网络访问环境；属生产化安全配套 -->
+		<module>spring-ai-alibaba-sandbox-example</module>
+
+		<!-- ==================== 阶段六：平台对接与生产化（按需选学） ==================== -->
+		<!-- 阿里云百炼平台对接：应用、知识库、Agent 服务；走云托管路线时优先级提高 -->
 		<module>spring-ai-alibaba-bailian-example</module>
-        <module>spring-ai-alibaba-evaluation-example</module>
-        <module>spring-ai-alibaba-mem0-example</module>
-    </modules>
+		<!-- 可观测性：日志、指标、链路追踪，看清每次调用耗时与 Token 花费 -->
+		<module>spring-ai-alibaba-observability-example</module>
+		<!-- 效果评估：数据集构建、评测执行与质量量化，避免调优全靠感觉 -->
+		<module>spring-ai-alibaba-evaluation-example</module>
+
+		<!-- ==================== 阶段七：综合收口 ==================== -->
+		<!-- 真实业务用例与最佳实践：串联 Chat + Prompt + RAG + Tool + Agent + Graph，作为毕业项目通读并改造 -->
+		<module>spring-ai-alibaba-usecase-example</module>
+	</modules>
 
 	<dependencyManagement>
 		<dependencies>
